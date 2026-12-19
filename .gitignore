@@ -1,0 +1,23 @@
+# Abhängigkeiten
+node_modules/
+
+# Von tsc generiert – Quelle ist src/ts/
+public/js/
+
+# Zugangsdaten / lokale Deploy-Konfiguration
+.env
+.env.*
+deploy.env
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
