@@ -41,8 +41,9 @@
   --color-on-accent: #ffffff;
   --color-focus: #3b6a2c;
   /* Schleier über dem Fäll-Video, damit Text darüber lesbar bleibt */
-  --color-video-veil: rgb(245 247 245 / 0.86);
+  --color-video-veil: rgb(245 247 245 / 0.78);
   --video-filter: none;
+  --text-shadow-on-video: 0 0 0.5rem rgb(245 247 245 / 0.9), 0 0 0.125rem rgb(245 247 245 / 0.9);
 
   /* Typografie */
   --font-family-base: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -82,7 +83,8 @@
     --color-accent: #7fb069;
     --color-on-accent: #111a15;
     --color-focus: #7fb069;
-    --color-video-veil: rgb(17 26 21 / 0.72);
+    --color-video-veil: rgb(17 26 21 / 0.6);
     --video-filter: brightness(0.9);
+    --text-shadow-on-video: 0 0 0.5rem rgb(17 26 21 / 0.9), 0 0.0625rem 0.125rem rgb(17 26 21 / 0.9);
   }
 }

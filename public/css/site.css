@@ -308,9 +308,8 @@
 
 /*
  * Fäll-Sequenz (gesteuert von tree-fall.ts, Klasse .tree-fall-active auf <html>).
- * Hochformat: fester Seitenhintergrund. Der Fall läuft auf einer eigenen
- *   „Bühne“ zwischen Startbereich und Leistungen ohne Schleier; sobald die
- *   Leistungen hereinscrollen, blendet der Schleier für die Lesbarkeit ein.
+ * Hochformat: fester Seitenhintergrund hinter Leistungen und Kontakt, mit
+ *   Schleier und Textschatten für die Lesbarkeit.
  * Querformat: Leistungen und Video bleiben stehen, während der Baum fällt.
  * Niedriges Querformat (Handy quer), ohne JS oder bei „Bewegung reduzieren“:
  *   Standbild neben bzw. hinter dem Text.
@@ -341,14 +340,23 @@
   position: absolute;
   inset: 0;
   background-color: var(--color-video-veil);
-  opacity: var(--veil-opacity, 1);
 }
 
+/* Hochformat: Leistungen auseinanderziehen, damit der Fall hinter ihnen Scrollweg hat */
 @media (orientation: portrait) {
-  .tree-fall-active .services {
-    padding-top: 150svh;
-    /* Sprunglink #leistungen landet bei der Überschrift, nicht am Anfang der Bühne */
-    scroll-margin-top: calc(-150svh + var(--space-lg));
+  .tree-fall-active .service-list {
+    gap: 32svh;
+  }
+
+  .tree-fall-active .services,
+  .tree-fall-active .contact {
+    text-shadow: var(--text-shadow-on-video);
+  }
+
+  /* Gedämpftes Grau ist über dem Video zu schwach */
+  .tree-fall-active .service p,
+  .tree-fall-active .contact-note {
+    color: var(--color-text);
   }
 }
 

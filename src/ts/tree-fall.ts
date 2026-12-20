@@ -3,9 +3,8 @@
  * Scrollposition ab – vorwärts beim Runter-, rückwärts beim Hochscrollen.
  *
  * Drei Darstellungen, je nach Bildschirm (Layout dazu in site.css):
- * - "background" (Hochformat): Bild liegt fest im Seitenhintergrund. Der Fall
- *   läuft auf der Bühne zwischen Startbereich und Leistungen ohne Schleier,
- *   danach blendet der Schleier für die Lesbarkeit ein.
+ * - "background" (Hochformat): Bild liegt fest im Seitenhintergrund, der Baum
+ *   fällt hinter den Leistungen, während man zum Kontakt scrollt.
  * - "pinned" (Querformat mit genug Höhe): Leistungen und Video bleiben stehen,
  *   während der Baum fällt.
  * - "still" (niedriges Querformat, z. B. Handy quer): nur Standbild.
@@ -28,7 +27,7 @@ interface TreeFallElements {
   header: HTMLElement;
   hero: HTMLElement;
   servicesSection: HTMLElement;
-  servicesLayout: HTMLElement;
+  contactSection: HTMLElement;
   canvas: HTMLCanvasElement;
   context: CanvasRenderingContext2D;
 }
@@ -74,13 +73,13 @@ function queryElements(): TreeFallElements | null {
   const header = document.querySelector<HTMLElement>(".site-header");
   const hero = document.querySelector<HTMLElement>(".hero");
   const servicesSection = document.querySelector<HTMLElement>(".services");
-  const servicesLayout = document.querySelector<HTMLElement>(".services-layout");
+  const contactSection = document.querySelector<HTMLElement>(".contact");
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
-  if (!container || !header || !hero || !servicesSection || !servicesLayout || !context) {
+  if (!container || !header || !hero || !servicesSection || !contactSection || !context) {
     return null;
   }
-  return { container, header, hero, servicesSection, servicesLayout, canvas, context };
+  return { container, header, hero, servicesSection, contactSection, canvas, context };
 }
 
 export function initTreeFall(): void {
@@ -88,7 +87,7 @@ export function initTreeFall(): void {
   if (!elements) {
     return;
   }
-  const { container, header, hero, servicesSection, servicesLayout, canvas, context } = elements;
+  const { container, header, hero, servicesSection, contactSection, canvas, context } = elements;
 
   canvas.className = "tree-fall-canvas";
   container.append(canvas);
@@ -100,7 +99,6 @@ export function initTreeFall(): void {
   const frames: (HTMLImageElement | undefined)[] = new Array(FRAME_COUNT);
   let framesRequested = false;
   let drawnFrame: HTMLImageElement | undefined;
-  let veilOpacity = -1;
   let renderScheduled = false;
 
   function displayMode(): DisplayMode {
@@ -111,13 +109,13 @@ export function initTreeFall(): void {
 
   /**
    * Hochformat: Fall beginnt, wenn der Startbereich zur Hälfte weggescrollt
-   * ist, und endet, kurz bevor die Leistungen unten hereinkommen.
+   * ist, und endet, wenn der Kontakt-Abschnitt die Bildschirmmitte erreicht.
    */
   function backgroundProgress(viewportHeight: number): number {
     const heroBottom = hero.getBoundingClientRect().bottom;
-    const servicesTop = servicesLayout.getBoundingClientRect().top;
+    const contactTop = contactSection.getBoundingClientRect().top;
     const start = viewportHeight * 0.6;
-    const distance = servicesTop - heroBottom - viewportHeight * 0.4;
+    const distance = contactTop - heroBottom + start - viewportHeight * 0.5;
     return clamp((start - heroBottom) / distance, 0, 1);
   }
 
@@ -127,16 +125,6 @@ export function initTreeFall(): void {
     const rect = servicesSection.getBoundingClientRect();
     const distance = rect.height - (viewportHeight - headerHeight);
     return clamp((headerHeight - rect.top) / distance, 0, 1);
-  }
-
-  /** Schleier erst einblenden, wenn die Leistungen ins Bild kommen. */
-  function updateVeil(viewportHeight: number): void {
-    const servicesTop = servicesLayout.getBoundingClientRect().top;
-    const opacity = Math.round(clamp((viewportHeight - servicesTop) / (viewportHeight * 0.4), 0, 1) * 100) / 100;
-    if (opacity !== veilOpacity) {
-      veilOpacity = opacity;
-      container.style.setProperty("--veil-opacity", String(opacity));
-    }
   }
 
   /** Nächstgelegenes bereits geladenes Bild zum gewünschten Index. */
@@ -186,13 +174,7 @@ export function initTreeFall(): void {
     loadFrames();
 
     const viewportHeight = window.innerHeight;
-    let progress: number;
-    if (mode === "background") {
-      progress = backgroundProgress(viewportHeight);
-      updateVeil(viewportHeight);
-    } else {
-      progress = pinnedProgress(viewportHeight);
-    }
+    const progress = mode === "background" ? backgroundProgress(viewportHeight) : pinnedProgress(viewportHeight);
 
     const resized = resizeCanvas();
     const frame = nearestLoadedFrame(Math.round(progress * (FRAME_COUNT - 1)));
