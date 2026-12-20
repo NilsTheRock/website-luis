@@ -1,0 +1,490 @@
+/* Seitenkomponenten: Header, Startbereich, Leistungen, Fäll-Sequenz, Kontakt, Footer. Mobile first. */
+
+/* Icons und Buttons */
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-width: var(--tap-size);
+  min-height: var(--tap-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.icon-link:hover {
+  color: var(--color-accent);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  border-radius: var(--border-radius);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  font-size: var(--font-size-lg);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.button:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 85%, var(--color-text));
+}
+
+.button .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 2;
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  height: var(--header-height);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+}
+
+.brand-figure {
+  width: auto;
+  height: 2.5rem;
+}
+
+.brand-name {
+  font-family: var(--font-family-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: none;
+}
+
+.mobile-actions {
+  display: flex;
+  gap: var(--space-xs);
+  margin-inline-end: -0.625rem;
+}
+
+.menu-toggle .icon-close {
+  display: none;
+}
+
+.site-header:has(.site-menu:popover-open) .icon-menu {
+  display: none;
+}
+
+.site-header:has(.site-menu:popover-open) .icon-close {
+  display: block;
+}
+
+.site-menu {
+  position: fixed;
+  inset: var(--header-height) 0 auto 0;
+  width: auto;
+  margin: 0;
+  padding: var(--space-sm) var(--container-padding) var(--space-lg);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  box-shadow: 0 1.5rem 2rem -1rem rgb(0 0 0 / 0.25);
+}
+
+.site-menu-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-menu-list li:last-child a {
+  border-bottom: 0;
+}
+
+@media (min-width: 48rem) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .mobile-actions,
+  .site-menu {
+    display: none;
+  }
+
+  .site-nav-links {
+    display: flex;
+    gap: var(--space-lg);
+  }
+
+  .site-nav-links a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-nav-links a:hover {
+    color: var(--color-accent);
+  }
+
+  .site-nav-icons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding-inline-start: var(--space-md);
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  .icon-link-label {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .icon-link--phone {
+    padding-inline: var(--space-sm);
+    font-weight: 600;
+  }
+
+  .icon-link-label {
+    display: inline;
+  }
+}
+
+/* Startbereich */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-background);
+}
+
+/* Hochformat: Zeichnung unten, oben weich in den Hintergrund auslaufend */
+.hero-image {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  min-width: 100%;
+  height: 80%;
+  max-width: none;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 100%;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: clamp(1.5rem, 5svh, 3.5rem);
+}
+
+.hero h1 {
+  font-size: min(var(--font-size-xxl), 17svh);
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.hero-slogan {
+  margin-top: clamp(1rem, 3svh, 2rem);
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-lg);
+}
+
+/* Querformat: Text links, Zeichnung rechts, nach links auslaufend */
+@media (orientation: landscape) {
+  .hero-content {
+    justify-content: center;
+  }
+
+  .hero-image {
+    left: auto;
+    right: 0;
+    width: auto;
+    min-width: 0;
+    height: 100%;
+    transform: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
+    mask-image: linear-gradient(to right, transparent, #000 40%);
+  }
+}
+
+/* Leistungen */
+
+.services {
+  padding-block: var(--space-xxl);
+}
+
+.services-layout {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.service-list {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.service {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.service h3 {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+}
+
+.service p {
+  max-width: 34ch;
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+}
+
+/*
+ * Fäll-Sequenz. Hochformat: fester Seitenhintergrund hinter dem Inhalt,
+ * mit Schleier für die Lesbarkeit. Querformat: steht neben den Leistungen.
+ * Ohne JavaScript bleibt das erste Bild als Standbild.
+ */
+.tree-fall {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+.tree-fall-frame,
+.tree-fall-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--video-filter);
+}
+
+.tree-fall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-video-veil);
+}
+
+@media (orientation: landscape) {
+  .services-layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .tree-fall {
+    position: sticky;
+    z-index: auto;
+    top: calc(var(--header-height) + var(--space-lg));
+    left: auto;
+    width: auto;
+    height: calc(100svh - var(--header-height) - 2 * var(--space-lg));
+    max-height: 48rem;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    background-color: var(--color-surface);
+  }
+
+  .tree-fall::after {
+    display: none;
+  }
+}
+
+/* Mit laufender Animation: Leistungen auseinanderziehen, damit der Fall Scrollweg hat */
+.tree-fall-active .service-list {
+  gap: 32svh;
+}
+
+@media (orientation: landscape) {
+  .tree-fall-active .service-list {
+    gap: 22svh;
+  }
+}
+
+/* Kontakt */
+
+.contact {
+  padding-block: var(--space-xxl);
+}
+
+.contact-area {
+  max-width: 30ch;
+  margin-top: var(--space-lg);
+  font-size: var(--font-size-lg);
+}
+
+.contact-note {
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+}
+
+.contact-list {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--tap-size);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-link:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact-link--primary {
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-xl);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-accent);
+}
+
+.contact-link--primary .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Footer */
+
+.site-footer {
+  position: relative;
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+}
+
+.footer-links a {
+  display: inline-block;
+  padding-block: var(--space-sm);
+}
+
+/* Unterseiten (Impressum, Datenschutz) */
+
+.page-content {
+  padding-block: var(--space-xl) var(--space-xxl);
+}
+
+.page-content h1 {
+  font-size: var(--font-size-xl);
+}
+
+.page-content h2 {
+  margin-top: var(--space-lg);
+  font-size: var(--font-size-lg);
+}
+
+.page-content p {
+  max-width: 65ch;
+  margin-top: var(--space-md);
+}
+
+.notice {
+  max-width: 65ch;
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-surface);
+}
+
+.notice p {
+  margin-top: 0;
+}

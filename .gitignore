@@ -21,3 +21,9 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Rohmaterial (Fotos, Videos, Logo-Originale, ausgefüllte Unterlagen) – nur lokal.
+# Für die Website aufbereitete Dateien liegen in public/assets/ und werden committet.
+docs/*
+!docs/fragenkatalog.pdf
+!docs/generate_fragenkatalog.py

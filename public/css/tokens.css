@@ -1,33 +1,60 @@
 /*
  * Design-Tokens – zentrale Stelle für Farben, Typografie und Abstände.
- * VORLÄUFIG: Alle Werte sind neutrale Platzhalter, bis das Design abgestimmt ist.
+ * Farbwelt „Dunkler Wald“ (dunkler Modus), heller Modus daraus abgeleitet.
+ * Modus folgt der Systemeinstellung (prefers-color-scheme).
  */
 
-/*
- * Schriften: lokal als WOFF2 aus assets/fonts/ einbinden (keine CDNs).
- * @font-face { font-family: "…"; src: url("../assets/fonts/….woff2") format("woff2"); font-display: swap; }
- */
+@font-face {
+  font-family: "Barlow";
+  src: url("../assets/fonts/barlow-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("../assets/fonts/barlow-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
-  /* Farben */
-  --color-text: #1f1f1f;
-  --color-text-muted: #5c5c5c;
-  --color-background: #ffffff;
-  --color-surface: #f4f4f4;
-  --color-primary: #2f2f2f;
-  --color-border: #d6d6d6;
-  --color-focus: #1a5fb4;
+  color-scheme: light dark;
+
+  /* Farben – heller Modus */
+  --color-text: #111a15;
+  --color-text-muted: #4a5850;
+  --color-background: #f5f7f5;
+  --color-surface: #e4ebe6;
+  --color-border: #cfd8d2;
+  --color-accent: #3b6a2c;
+  --color-on-accent: #ffffff;
+  --color-focus: #3b6a2c;
+  /* Schleier über dem Fäll-Video, damit Text darüber lesbar bleibt */
+  --color-video-veil: rgb(245 247 245 / 0.86);
+  --video-filter: none;
 
   /* Typografie */
-  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-family-heading: var(--font-family-base);
+  --font-family-base: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-heading: "Barlow Condensed", "Arial Narrow", var(--font-family-base);
   --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
+  --font-size-base: 1.0625rem;
   --font-size-lg: 1.25rem;
-  --font-size-xl: 1.75rem;
-  --font-size-xxl: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  --font-size-xl: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --font-size-xxl: clamp(3.25rem, 1.5rem + 9vw, 8rem);
   --line-height-base: 1.6;
-  --line-height-heading: 1.2;
+  --line-height-heading: 1;
+  --letter-spacing-heading: 0.02em;
 
   /* Abstände */
   --space-xs: 0.25rem;
@@ -35,9 +62,27 @@
   --space-md: 1rem;
   --space-lg: 2rem;
   --space-xl: 4rem;
+  --space-xxl: clamp(5rem, 3rem + 8vw, 9rem);
 
   /* Layout */
   --container-max-width: 72rem;
-  --container-padding: var(--space-md);
+  --container-padding: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
+  --header-height: 4rem;
   --border-radius: 0.25rem;
+  --tap-size: 2.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #f5f7f5;
+    --color-text-muted: #a9b8ae;
+    --color-background: #111a15;
+    --color-surface: #1f2b24;
+    --color-border: #2c3b32;
+    --color-accent: #7fb069;
+    --color-on-accent: #111a15;
+    --color-focus: #7fb069;
+    --color-video-veil: rgb(17 26 21 / 0.72);
+    --video-filter: brightness(0.9);
+  }
 }

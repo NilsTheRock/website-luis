@@ -3,31 +3,184 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Firmenname] – [Platzhalter]</title>
-  <meta name="description" content="[Platzhalter: Seitenbeschreibung]">
+  <!-- VORSCHAU: noindex vor dem Livegang auf netcup entfernen -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Luis Schick – Forst- und Fällservice</title>
+  <meta name="description" content="Luis Schick – Forst- und Fällservice: Baumfällung, Problem- und Risikofällung, Durchforstung und Holzeinschlag. Zuhause in Oberschwaben, unterwegs in ganz Süddeutschland und Österreich.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111a15" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="site-logo" href="index.html">[Firmenname]</a>
-      <!-- Navigation: Struktur wird noch abgestimmt -->
+    <div class="container site-header-inner">
+      <a class="brand" href="#top" aria-label="Luis Schick – zum Seitenanfang">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/images/logo-figure-dark.webp">
+          <img class="brand-figure" src="assets/images/logo-figure-light.webp" width="66" height="120" alt="">
+        </picture>
+        <span class="brand-name">Luis Schick</span>
+      </a>
+
+      <!-- Ab Tablet-Breite: alles sichtbar -->
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul role="list" class="site-nav-links">
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <ul role="list" class="site-nav-icons">
+          <li>
+            <!-- PLATZHALTER: echte Nummer erst beim Livegang -->
+            <a class="icon-link icon-link--phone" href="tel:+491234567890" aria-label="Anrufen: 0123 4567890">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-phone"></use></svg>
+              <span class="icon-link-label">0123 4567890</span>
+            </a>
+          </li>
+          <li>
+            <a class="icon-link" href="mailto:mail@example.com" aria-label="E-Mail schreiben">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-mail"></use></svg>
+            </a>
+          </li>
+          <li>
+            <a class="icon-link" href="https://www.instagram.com/holzundharzlich/" rel="noopener" aria-label="Instagram: holzundharzlich">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-instagram"></use></svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Handy: Telefon direkt, Rest im Menü -->
+      <div class="mobile-actions">
+        <a class="icon-link" href="tel:+491234567890" aria-label="Anrufen: 0123 4567890">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-phone"></use></svg>
+        </a>
+        <button class="icon-link menu-toggle" type="button" popovertarget="site-menu" aria-label="Menü">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="assets/icons/ui.svg#icon-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="assets/icons/ui.svg#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <nav id="site-menu" class="site-menu" popover aria-label="Menü">
+        <ul role="list" class="site-menu-list">
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+          <li>
+            <a href="mailto:mail@example.com">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-mail"></use></svg>
+              E-Mail schreiben
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/holzundharzlich/" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-instagram"></use></svg>
+              Instagram
+            </a>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <main id="main-content" class="container">
-    <h1>[Platzhalter: Hauptüberschrift]</h1>
-    <!-- Inhalte und Sektionen werden noch abgestimmt -->
+  <main id="main-content">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <picture>
+        <source media="(prefers-color-scheme: dark)"
+                srcset="assets/images/hero-dark-960.webp 960w, assets/images/hero-dark-1440.webp 1440w, assets/images/hero-dark-1840.webp 1840w"
+                sizes="(orientation: portrait) 100vh, 70vw">
+        <img class="hero-image"
+             src="assets/images/hero-light-1440.webp"
+             srcset="assets/images/hero-light-960.webp 960w, assets/images/hero-light-1440.webp 1440w, assets/images/hero-light-1840.webp 1840w"
+             sizes="(orientation: portrait) 100vh, 70vw"
+             width="1840" height="1840" fetchpriority="high"
+             alt="Bleistiftzeichnung: Luis Schick mit Motorsäge auf der Schulter vor einem Nadelwald">
+      </picture>
+
+      <div class="container hero-content">
+        <h1 id="hero-title">
+          Luis Schick
+          <span class="hero-subtitle">Forst- und Fällservice</span>
+        </h1>
+        <p class="hero-slogan">Zufällig fällige Fällungen?</p>
+        <a class="button" href="tel:+491234567890">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-phone"></use></svg>
+          Jetzt anrufen
+        </a>
+      </div>
+    </section>
+
+    <section id="leistungen" class="services" aria-labelledby="services-title">
+      <div class="container services-layout">
+        <div class="services-text">
+          <h2 id="services-title">Leistungen</h2>
+          <ul role="list" class="service-list">
+            <li class="service">
+              <h3>Baumfällung</h3>
+              <p>Einzelne Bäume oder ganze Bestände – sicher und kontrolliert gefällt.</p>
+            </li>
+            <li class="service">
+              <h3>Problem- und Risikofällung</h3>
+              <p>Bäume nahe Haus, Garage oder Zaun, wo kein Platz zum Umfallen ist.</p>
+            </li>
+            <li class="service">
+              <h3>Durchforstung und Holzeinschlag</h3>
+              <p>Pflege und Nutzung Ihres Waldes – vom Auslichten bis zum Einschlag.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Dekorative Fäll-Sequenz: Hochformat = Seitenhintergrund, Querformat = neben dem Text -->
+        <div class="tree-fall" aria-hidden="true">
+          <img class="tree-fall-frame" src="assets/images/tree-fall/f000.webp" width="540" height="960" alt="" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">Kontakt</h2>
+        <p class="contact-area">Zuhause in Oberschwaben, unterwegs in ganz Süddeutschland und Österreich.</p>
+        <p class="contact-note">Angebot auf Anfrage – rufen Sie einfach an.</p>
+
+        <ul role="list" class="contact-list">
+          <li>
+            <a class="contact-link contact-link--primary" href="tel:+491234567890">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-phone"></use></svg>
+              <span>0123 4567890</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href="mailto:mail@example.com">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-mail"></use></svg>
+              <span>mail@example.com</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href="https://www.instagram.com/holzundharzlich/" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-instagram"></use></svg>
+              <span>@holzundharzlich</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container site-footer-inner">
+      <p>© 2026 Luis Schick</p>
       <nav aria-label="Rechtliches">
-        <ul class="footer-links">
+        <ul role="list" class="footer-links">
           <li><a href="impressum.html">Impressum</a></li>
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>

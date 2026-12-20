@@ -3,32 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Datenschutzerklärung – [Firmenname]</title>
-  <meta name="description" content="[Platzhalter: Seitenbeschreibung]">
+  <!-- VORSCHAU: noindex vor dem Livegang auf netcup entfernen -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Datenschutzerklärung – Luis Schick</title>
+  <meta name="description" content="Datenschutzerklärung – Luis Schick, Forst- und Fällservice">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111a15" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="site-logo" href="index.html">[Firmenname]</a>
-      <!-- Navigation: Struktur wird noch abgestimmt -->
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html" aria-label="Luis Schick – zur Startseite">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/images/logo-figure-dark.webp">
+          <img class="brand-figure" src="assets/images/logo-figure-light.webp" width="66" height="120" alt="">
+        </picture>
+        <span class="brand-name">Luis Schick</span>
+      </a>
+
+      <!-- Ab Tablet-Breite: alles sichtbar -->
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul role="list" class="site-nav-links">
+          <li><a href="index.html#leistungen">Leistungen</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+        <ul role="list" class="site-nav-icons">
+          <li>
+            <!-- PLATZHALTER: echte Nummer erst beim Livegang -->
+            <a class="icon-link icon-link--phone" href="tel:+491234567890" aria-label="Anrufen: 0123 4567890">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-phone"></use></svg>
+              <span class="icon-link-label">0123 4567890</span>
+            </a>
+          </li>
+          <li>
+            <a class="icon-link" href="mailto:mail@example.com" aria-label="E-Mail schreiben">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-mail"></use></svg>
+            </a>
+          </li>
+          <li>
+            <a class="icon-link" href="https://www.instagram.com/holzundharzlich/" rel="noopener" aria-label="Instagram: holzundharzlich">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-instagram"></use></svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Handy: Telefon direkt, Rest im Menü -->
+      <div class="mobile-actions">
+        <a class="icon-link" href="tel:+491234567890" aria-label="Anrufen: 0123 4567890">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-phone"></use></svg>
+        </a>
+        <button class="icon-link menu-toggle" type="button" popovertarget="site-menu" aria-label="Menü">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="assets/icons/ui.svg#icon-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="assets/icons/ui.svg#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <nav id="site-menu" class="site-menu" popover aria-label="Menü">
+        <ul role="list" class="site-menu-list">
+          <li><a href="index.html#leistungen">Leistungen</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+          <li>
+            <a href="mailto:mail@example.com">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-mail"></use></svg>
+              E-Mail schreiben
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/holzundharzlich/" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#icon-instagram"></use></svg>
+              Instagram
+            </a>
+          </li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <main id="main-content" class="container">
+  <main id="main-content" class="container page-content">
     <h1>Datenschutzerklärung</h1>
-    <!-- Inhalt liefert der Auftraggeber -->
+    <div class="notice">
+      <p><strong>Hinweis:</strong> Diese Website ist derzeit ein privates Hobby- und Testprojekt ohne geschäftlichen Zweck. Sie dient nur dazu, Gestaltung und Aufbau auszuprobieren. Alle Kontakt- und Adressangaben sind Platzhalter.</p>
+    </div>
+
+    <!-- Inhalt liefert der Auftraggeber, erst zum Livegang einsetzen -->
     <p>[Platzhalter: Datenschutzerklärung]</p>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="container site-footer-inner">
+      <p>© 2026 Luis Schick</p>
       <nav aria-label="Rechtliches">
-        <ul class="footer-links">
+        <ul role="list" class="footer-links">
           <li><a href="impressum.html">Impressum</a></li>
           <li><a href="datenschutz.html">Datenschutz</a></li>
         </ul>

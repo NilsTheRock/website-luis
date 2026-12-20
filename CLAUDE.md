@@ -24,15 +24,20 @@ Statische Firmenwebsite für einen Waldservice (Baumfällung, Waldarbeiten). Inh
 
 ## Projektstruktur
 ```
-src/ts/            TypeScript-Quellen (main.ts = Einstiegspunkt für alle Seiten)
+src/ts/            TypeScript-Quellen (main.ts = Einstiegspunkt, menu.ts, tree-fall.ts)
 public/            Webroot – genau dieser Ordner wird deployt
-  *.html           Seiten (index, impressum, datenschutz)
-  css/tokens.css   Design-Tokens (Custom Properties), Werte noch vorläufig
+  *.html           Seiten (index = One-Pager, impressum, datenschutz)
+  css/tokens.css   Design-Tokens, @font-face, hell/dunkel per prefers-color-scheme
   css/base.css     Reset, Grundtypografie, Layout-Grundgerüst, A11y-Helfer
+  css/site.css     Seitenkomponenten (Header, Startbereich, Leistungen, Kontakt, Footer)
   js/              von tsc generiert, gitignored – nie von Hand bearbeiten
-  assets/fonts/    lokale WOFF2-Schriften
-  assets/images/   WebP-Bilder
+  assets/fonts/    lokale WOFF2-Schriften (Barlow, Barlow Condensed; OFL)
+  assets/icons/    Favicons, App-Icons, ui.svg (Icon-Sprite)
+  assets/images/   WebP-Bilder; tree-fall/ = Einzelbilder der Fäll-Sequenz
+docs/              Rohmaterial (Fotos, Videos, Logo-Originale) – gitignored, nur lokal
 ```
+- Bilder werden aus den Originalen in `docs/` mit ImageMagick/ffmpeg erzeugt und an die Hintergrundfarben angeglichen (`+level-colors`); Dunkelmodus-Varianten sind invertiert.
+- Fäll-Sequenz: 60 Graustufenbilder aus `docs/FullSizeRender.MP4` (22–25 s, 20 fps, 540×960). Hochformat = fester Seitenhintergrund, Querformat = neben den Leistungen. Ohne JS / bei „Bewegung reduzieren“ / Datensparmodus bleibt das Standbild.
 - Neue Seiten übernehmen das Gerüst aus `index.html` (Skip-Link, Header, `main#main-content`, Footer mit Links zu Impressum und Datenschutz).
 - Konfiguration, `node_modules` und Quellen liegen außerhalb von `public/` und landen nie auf dem Server.
 
@@ -41,6 +46,11 @@ public/            Webroot – genau dieser Ordner wird deployt
 - `npm run build`: TypeScript übersetzen
 - `npm run watch`: beim Entwickeln laufend neu übersetzen
 - `npm run serve`: lokaler Server auf http://localhost:8000 (nötig, weil ES-Module über `file://` nicht laden)
+
+## Vorschau-Phase (GitHub Pages)
+- Bis zum Umzug auf netcup läuft die Seite als Vorschau unter https://nilstherock.github.io/website-luis/ (Repo öffentlich). Workflow `.github/workflows/pages.yml` baut bei jedem Push auf `main` und veröffentlicht `public/`.
+- In der Vorschau gilt: Telefon und E-Mail sind Platzhalter (`0123 4567890`, `mail@example.com`), Impressum und Datenschutz enthalten nur Platzhalter plus Hinweis „privates Hobby- und Testprojekt“, alle Seiten haben `noindex`. Keine echten Kontakt- oder Adressdaten einsetzen.
+- Checkliste Livegang netcup: echte Nummer/Mail einsetzen (alle `tel:`/`mailto:`-Stellen, Kommentar `PLATZHALTER`), Impressum/Datenschutz mit gelieferten Texten füllen, Hinweis entfernen, `noindex` entfernen.
 
 ## Hosting und Deployment
 - Hosting: netcup Webhosting 1000, .de-Domain inklusive. Laut netcup mit SSH-Zugang (ohne Root), Verwaltung über Plesk (Customer Control Panel → „WCP Auto-Login“).
