@@ -307,9 +307,13 @@
 }
 
 /*
- * Fäll-Sequenz. Hochformat: fester Seitenhintergrund hinter dem Inhalt,
- * mit Schleier für die Lesbarkeit. Querformat: steht neben den Leistungen.
- * Ohne JavaScript bleibt das erste Bild als Standbild.
+ * Fäll-Sequenz (gesteuert von tree-fall.ts, Klasse .tree-fall-active auf <html>).
+ * Hochformat: fester Seitenhintergrund. Der Fall läuft auf einer eigenen
+ *   „Bühne“ zwischen Startbereich und Leistungen ohne Schleier; sobald die
+ *   Leistungen hereinscrollen, blendet der Schleier für die Lesbarkeit ein.
+ * Querformat: Leistungen und Video bleiben stehen, während der Baum fällt.
+ * Niedriges Querformat (Handy quer), ohne JS oder bei „Bewegung reduzieren“:
+ *   Standbild neben bzw. hinter dem Text.
  */
 .tree-fall {
   position: fixed;
@@ -337,6 +341,15 @@
   position: absolute;
   inset: 0;
   background-color: var(--color-video-veil);
+  opacity: var(--veil-opacity, 1);
+}
+
+@media (orientation: portrait) {
+  .tree-fall-active .services {
+    padding-top: 150svh;
+    /* Sprunglink #leistungen landet bei der Überschrift, nicht am Anfang der Bühne */
+    scroll-margin-top: calc(-150svh + var(--space-lg));
+  }
 }
 
 @media (orientation: landscape) {
@@ -364,14 +377,29 @@
   }
 }
 
-/* Mit laufender Animation: Leistungen auseinanderziehen, damit der Fall Scrollweg hat */
-.tree-fall-active .service-list {
-  gap: 32svh;
+/* Querformat mit genug Höhe: Abschnitt wird zur Scroll-Strecke, Inhalt bleibt stehen */
+@media (orientation: landscape) and (min-height: 35rem) {
+  .tree-fall-active .services {
+    height: 260svh;
+    padding-block: 0;
+  }
+
+  .tree-fall-active .services-layout {
+    position: sticky;
+    top: var(--header-height);
+    height: calc(100svh - var(--header-height));
+    align-items: center;
+  }
+
+  .tree-fall-active .tree-fall {
+    position: relative;
+    top: auto;
+  }
 }
 
-@media (orientation: landscape) {
-  .tree-fall-active .service-list {
-    gap: 22svh;
+@media (orientation: landscape) and (max-height: 34.98rem) {
+  .tree-fall-canvas {
+    display: none;
   }
 }
 
