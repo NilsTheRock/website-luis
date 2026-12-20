@@ -5,7 +5,8 @@
   "scripts": {
     "build": "tsc",
     "watch": "tsc --watch",
-    "serve": "python3 -m http.server 8000 -d public"
+    "serve": "python3 -m http.server 8000 -d public",
+    "images": "bash scripts/build-images.sh"
   },
   "devDependencies": {
     "typescript": "^7.1.2"

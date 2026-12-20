@@ -36,7 +36,7 @@ public/            Webroot – genau dieser Ordner wird deployt
   assets/images/   WebP-Bilder; tree-fall/ = Einzelbilder der Fäll-Sequenz
 docs/              Rohmaterial (Fotos, Videos, Logo-Originale) – gitignored, nur lokal
 ```
-- Bilder werden aus den Originalen in `docs/` mit ImageMagick/ffmpeg erzeugt und an die Hintergrundfarben angeglichen (`+level-colors`); Dunkelmodus-Varianten sind invertiert.
+- Bilder werden mit `npm run images` (`scripts/build-images.sh`, ImageMagick/ffmpeg) aus den Originalen in `docs/` erzeugt und an die Hintergrundfarben angeglichen (`+level-colors`); Dunkelmodus-Varianten sind invertiert. Nach Austausch eines Originals einfach neu ausführen.
 - Fäll-Sequenz: 60 Graustufenbilder aus `docs/FullSizeRender.MP4` (22–25 s, 20 fps, 540×960). Hochformat = fester Seitenhintergrund, Querformat = neben den Leistungen. Ohne JS / bei „Bewegung reduzieren“ / Datensparmodus bleibt das Standbild.
 - Neue Seiten übernehmen das Gerüst aus `index.html` (Skip-Link, Header, `main#main-content`, Footer mit Links zu Impressum und Datenschutz).
 - Konfiguration, `node_modules` und Quellen liegen außerhalb von `public/` und landen nie auf dem Server.
@@ -45,6 +45,7 @@ docs/              Rohmaterial (Fotos, Videos, Logo-Originale) – gitignored, n
 - `npm install`: einmalig, installiert TypeScript lokal
 - `npm run build`: TypeScript übersetzen
 - `npm run watch`: beim Entwickeln laufend neu übersetzen
+- `npm run images`: Website-Bilder aus `docs/` neu erzeugen
 - `npm run serve`: lokaler Server auf http://localhost:8000 (nötig, weil ES-Module über `file://` nicht laden)
 
 ## Vorschau-Phase (GitHub Pages)
