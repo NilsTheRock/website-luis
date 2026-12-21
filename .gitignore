@@ -27,3 +27,6 @@ Thumbs.db
 docs/*
 !docs/fragenkatalog.pdf
 !docs/generate_fragenkatalog.py
+
+# Vorschau-Build mit Testvarianten (npm run preview)
+_site/

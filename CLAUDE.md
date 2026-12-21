@@ -46,10 +46,12 @@ docs/              Rohmaterial (Fotos, Videos, Logo-Originale) – gitignored, n
 - `npm run build`: TypeScript übersetzen
 - `npm run watch`: beim Entwickeln laufend neu übersetzen
 - `npm run images`: Website-Bilder aus `docs/` neu erzeugen
+- `npm run preview`: Vorschau mit Testvarianten nach `_site/` bauen (vorher `npm run build`)
 - `npm run serve`: lokaler Server auf http://localhost:8000 (nötig, weil ES-Module über `file://` nicht laden)
 
 ## Vorschau-Phase (GitHub Pages)
-- Bis zum Umzug auf netcup läuft die Seite als Vorschau unter https://nilstherock.github.io/website-luis/ (Repo öffentlich). Workflow `.github/workflows/pages.yml` baut bei jedem Push auf `main` und veröffentlicht `public/`.
+- Bis zum Umzug auf netcup läuft die Seite als Vorschau unter https://nilstherock.github.io/website-luis/ (Repo öffentlich). Workflow `.github/workflows/pages.yml` baut bei jedem Push auf `main` und veröffentlicht den Ordner `_site/` (Kopie von `public/` plus Testvarianten).
+- Testvarianten (vorübergehend, bis Luis entschieden hat): `/0/` = aktueller Stand, `/1/` = Slider für die Deckkraft der Zeichnung im Startbereich, `/2/` = Slider für die Sichtbarkeit des Videos (nur Hochformat). Erzeugt von `scripts/build-preview.sh` (`npm run preview`) mit den Dateien aus `preview/`; nichts davon gehört nach `public/`.
 - In der Vorschau gilt: Telefon und E-Mail sind Platzhalter (`0123 4567890`, `mail@example.com`), Impressum und Datenschutz enthalten nur Platzhalter plus Hinweis „privates Hobby- und Testprojekt“, alle Seiten haben `noindex`. Keine echten Kontakt- oder Adressdaten einsetzen.
 - Checkliste Livegang netcup: echte Nummer/Mail einsetzen (alle `tel:`/`mailto:`-Stellen, Kommentar `PLATZHALTER`), Impressum/Datenschutz mit gelieferten Texten füllen, Hinweis entfernen, `noindex` entfernen.
 

@@ -1,4 +1,4 @@
-# Vorschau-Deployment auf GitHub Pages: TypeScript bauen, public/ veröffentlichen.
+# Vorschau-Deployment auf GitHub Pages: TypeScript bauen, public/ plus Testvarianten veröffentlichen.
 name: GitHub Pages
 
 on:
@@ -26,10 +26,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run preview
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: public
+          path: _site
 
   deploy:
     needs: build
