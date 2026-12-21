@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Baut den Vorschau-Ordner für GitHub Pages: public/ plus Testvarianten.
 #   /    und /0/  aktueller Stand
-#   /1/           mit Slider für die Deckkraft der Zeichnung im Startbereich
+#   /1/           nur die Figur (ohne Wald) hinter dem Text, mit Slider für die Sichtbarkeit
 #   /2/           mit Slider für die Sichtbarkeit des Videos (Hochformat)
 # Voraussetzung: npm run build. Aufruf: npm run preview
 set -euo pipefail
@@ -27,6 +27,17 @@ add_slider() {
   grep -q "data-preview=\"$variant\"" "$target/index.html"
   grep -q "js/preview-slider.js" "$target/index.html"
 }
+
+# Variante 1: Startbild (Zeichnung mit Wald) durch die Figur allein ersetzen.
+cp preview/images/figure-light.webp "$OUTPUT/1/assets/images/preview-figure-light.webp"
+cp preview/images/figure-dark.webp "$OUTPUT/1/assets/images/preview-figure-dark.webp"
+sed -i '/<section id="top"/,/<\/section>/{
+  /<picture>/,/<\/picture>/{
+    /<\/picture>/r preview/hero-figure.html
+    d
+  }
+}' "$OUTPUT/1/index.html"
+grep -q "preview-figure-light.webp" "$OUTPUT/1/index.html"
 
 add_slider 1 logo
 add_slider 2 video

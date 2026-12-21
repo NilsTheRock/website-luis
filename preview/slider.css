@@ -61,9 +61,47 @@ body {
   color: var(--color-text-muted);
 }
 
-/* Variante 1: Deckkraft der Zeichnung im Startbereich */
+/*
+ * Variante 1: nur die Figur (ohne Wald), durchscheinend hinter dem Text.
+ * Wie das Video steht sie beim Scrollen fest; clip-path begrenzt sie auf den
+ * Startbereich, sodass darunter das Video zum Vorschein kommt.
+ */
+[data-preview="logo"] .hero {
+  clip-path: inset(0);
+}
+
 [data-preview="logo"] .hero-image {
-  opacity: var(--preview-logo-opacity, 1);
+  position: fixed;
+  inset: calc(var(--header-height) + 1rem) 0 auto 0;
+  width: 100%;
+  min-width: 0;
+  height: calc(100svh - var(--header-height) - 2rem);
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: 50% 50%;
+  transform: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: var(--preview-logo-opacity, 0.3);
+}
+
+[data-preview="logo"] .hero-content {
+  text-shadow: var(--text-shadow-on-video);
+}
+
+[data-preview="logo"] .hero-content .button {
+  text-shadow: none;
+}
+
+/* Gedämpftes Grau ist über der Figur zu schwach */
+[data-preview="logo"] .hero-subtitle {
+  color: var(--color-text);
+}
+
+@media (orientation: landscape) {
+  [data-preview="logo"] .hero-image {
+    object-position: 68% 50%;
+  }
 }
 
 /* Variante 2: Grün ist über einem deutlicheren Video zu kontrastarm */

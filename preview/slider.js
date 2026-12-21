@@ -9,9 +9,9 @@ const landscapeQuery = window.matchMedia("(orientation: landscape)");
 
 const variants = {
   logo: {
-    label: "Deckkraft Zeichnung",
-    hint: () => "100 % = wie bisher, 0 % = unsichtbar.",
-    defaultValue: () => 100,
+    label: "Sichtbarkeit Logo",
+    hint: () => "0 % = unsichtbar, 100 % = volle Zeichnung.",
+    defaultValue: () => 30,
     isDisabled: () => false,
     apply: (value) => root.style.setProperty("--preview-logo-opacity", String(value / 100)),
   },
