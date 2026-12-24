@@ -51,7 +51,8 @@ docs/              Rohmaterial (Fotos, Videos, Logo-Originale) – gitignored, n
 
 ## Vorschau-Phase (GitHub Pages)
 - Bis zum Umzug auf netcup läuft die Seite als Vorschau unter https://nilstherock.github.io/website-luis/ (Repo öffentlich). Workflow `.github/workflows/pages.yml` baut bei jedem Push auf `main` und veröffentlicht den Ordner `_site/` (Kopie von `public/` plus Testvarianten).
-- Testvarianten (vorübergehend, bis Luis entschieden hat): `/0/` = aktueller Stand, `/1/` = nur die Figur ohne Wald, fest hinter dem Text des Startbereichs, mit Slider für die Sichtbarkeit, `/2/` = Slider für die Sichtbarkeit des Videos (nur Hochformat). Erzeugt von `scripts/build-preview.sh` (`npm run preview`) mit den Dateien aus `preview/`; nichts davon gehört nach `public/`.
+- Testvarianten (vorübergehend, bis Luis entschieden hat): `/0/` = aktueller Stand, `/1/` = im Hochformat Startbereich als normaler Textabschnitt ohne Zeichnung, Video schon dahinter; Querformat wie `/0/`. Erzeugt von `scripts/build-preview.sh` (`npm run preview`) mit `preview/variant-1.css`; nichts davon gehört nach `public/`.
+- Sichtbarkeit des Videos im Hochformat (von Luis/Nils festgelegt): hell 80 %, dunkel 40 % (`--color-video-veil` in `tokens.css`).
 - In der Vorschau gilt: Telefon und E-Mail sind Platzhalter (`0123 4567890`, `mail@example.com`), Impressum und Datenschutz enthalten nur Platzhalter plus Hinweis „privates Hobby- und Testprojekt“, alle Seiten haben `noindex`. Keine echten Kontakt- oder Adressdaten einsetzen.
 - Checkliste Livegang netcup: echte Nummer/Mail einsetzen (alle `tel:`/`mailto:`-Stellen, Kommentar `PLATZHALTER`), Impressum/Datenschutz mit gelieferten Texten füllen, Hinweis entfernen, `noindex` entfernen.
 

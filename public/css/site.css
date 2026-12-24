@@ -309,7 +309,7 @@
 /*
  * Fäll-Sequenz (gesteuert von tree-fall.ts, Klasse .tree-fall-active auf <html>).
  * Hochformat: fester Seitenhintergrund hinter Leistungen und Kontakt, mit
- *   Schleier und Textschatten für die Lesbarkeit.
+ *   Schleier und Textflächen (hell) bzw. Textschatten (dunkel) für die Lesbarkeit.
  * Querformat: Leistungen und Video bleiben stehen, während der Baum fällt.
  * Niedriges Querformat (Handy quer), ohne JS oder bei „Bewegung reduzieren“:
  *   Standbild neben bzw. hinter dem Text.
@@ -342,20 +342,58 @@
   background-color: var(--color-video-veil);
 }
 
-/* Hochformat: Leistungen auseinanderziehen, damit der Fall hinter ihnen Scrollweg hat */
+/* Hochformat: Text liegt über dem Video (auch über dem Standbild ohne JS) */
 @media (orientation: portrait) {
+  /* Leistungen auseinanderziehen, damit der Fall hinter ihnen Scrollweg hat */
   .tree-fall-active .service-list {
     gap: 32svh;
   }
 
-  .tree-fall-active .services,
-  .tree-fall-active .contact {
+  .services,
+  .contact {
     text-shadow: var(--text-shadow-on-video);
   }
 
+  .services h2,
+  .service,
+  .contact .container {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .services h2 {
+    width: fit-content;
+  }
+
+  .service-list {
+    margin-top: 2.5rem;
+  }
+
+  .service {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Ragt über den Text hinaus, damit dieser an der Seitenkante ausgerichtet bleibt */
+  .services h2::before,
+  .service::before,
+  .contact .container::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -0.75rem;
+    max-width: 36rem;
+    border-radius: var(--border-radius);
+    background-color: var(--color-video-panel);
+  }
+
+  .contact .container::before {
+    inset-inline: calc(var(--container-padding) - 0.75rem);
+  }
+
   /* Gedämpftes Grau ist über dem Video zu schwach */
-  .tree-fall-active .service p,
-  .tree-fall-active .contact-note {
+  .service p,
+  .contact .contact-note {
     color: var(--color-text);
   }
 }

@@ -110,11 +110,12 @@ export function initTreeFall(): void {
   /**
    * Hochformat: Fall beginnt, wenn der Startbereich zur Hälfte weggescrollt
    * ist, und endet, wenn der Kontakt-Abschnitt die Bildschirmmitte erreicht.
+   * Ist der Startbereich kürzer, beginnt der Fall mit dem ersten Scrollen.
    */
   function backgroundProgress(viewportHeight: number): number {
     const heroBottom = hero.getBoundingClientRect().bottom;
     const contactTop = contactSection.getBoundingClientRect().top;
-    const start = viewportHeight * 0.6;
+    const start = Math.min(viewportHeight * 0.6, header.offsetHeight + hero.offsetHeight);
     const distance = contactTop - heroBottom + start - viewportHeight * 0.5;
     return clamp((start - heroBottom) / distance, 0, 1);
   }
