@@ -40,12 +40,10 @@
   --color-accent: #3b6a2c;
   --color-on-accent: #ffffff;
   --color-focus: #3b6a2c;
-  /* Schleier über dem Fäll-Video: Sichtbarkeit hell 80 %, dunkel 40 % */
-  --color-video-veil: rgb(245 247 245 / 0.2);
+  /* Schleier über dem Fäll-Video, damit Text darüber lesbar bleibt */
+  --color-video-veil: rgb(245 247 245 / 0.78);
   --video-filter: none;
-  /* Fläche hinter Textblöcken über dem Video (nur hell nötig, dunkel reicht der Textschatten) */
-  --color-video-panel: rgb(245 247 245 / 0.82);
-  --text-shadow-on-video: none;
+  --text-shadow-on-video: 0 0 0.5rem rgb(245 247 245 / 0.9), 0 0 0.125rem rgb(245 247 245 / 0.9);
 
   /* Typografie */
   --font-family-base: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -87,7 +85,6 @@
     --color-focus: #7fb069;
     --color-video-veil: rgb(17 26 21 / 0.6);
     --video-filter: brightness(0.9);
-    --color-video-panel: transparent;
     --text-shadow-on-video: 0 0 0.5rem rgb(17 26 21 / 0.9), 0 0.0625rem 0.125rem rgb(17 26 21 / 0.9);
   }
 }

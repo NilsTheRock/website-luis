@@ -2,7 +2,6 @@
 @media (orientation: portrait) and (prefers-color-scheme: light) {
   :root {
     --color-video-veil: rgb(245 247 245 / 0.6);
-    --color-video-panel: transparent;
     --text-shadow-on-video: 0 0 0.25rem rgb(245 247 245 / 0.9), 0 0 0.75rem rgb(245 247 245 / 0.9);
   }
 

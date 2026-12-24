@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Baut den Vorschau-Ordner für GitHub Pages: public/ plus Testvarianten.
 #   /    und /0/  aktueller Stand
-#   /1/ /2/ /3/   Handy: Startbereich als Textabschnitt über dem Video, dazu im hellen Modus:
-#                 /1/ Video 40 %, /2/ Video abgedunkelt mit weißer Schrift, /3/ Video 80 % mit weichen Flächen
+#   /1/ /2/       Handy: Startbereich als Textabschnitt über dem Video, dazu im hellen Modus:
+#                 /1/ Video 40 %, /2/ Video abgedunkelt mit weißer Schrift
 # Voraussetzung: npm run build. Aufruf: npm run preview
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,11 +13,11 @@ EMPTY_IMAGE="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICT
 
 rm -rf "$OUTPUT"
 cp -r public "$OUTPUT"
-for number in 0 1 2 3; do
+for number in 0 1 2; do
   cp -r public "$OUTPUT/$number"
 done
 
-for number in 1 2 3; do
+for number in 1 2; do
   target="$OUTPUT/$number"
   cp preview/hero-text.css "$target/css/hero-text.css"
   cp "preview/variant-$number.css" "$target/css/variant.css"

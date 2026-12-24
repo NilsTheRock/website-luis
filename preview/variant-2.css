@@ -8,7 +8,6 @@
     --color-focus: #7fb069;
     --color-video-veil: rgb(17 26 21 / 0.6);
     --video-filter: brightness(0.9);
-    --color-video-panel: transparent;
     --text-shadow-on-video: 0 0 0.5rem rgb(17 26 21 / 0.9), 0 0.0625rem 0.125rem rgb(17 26 21 / 0.9);
     color: var(--color-text);
   }

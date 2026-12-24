@@ -51,8 +51,8 @@ docs/              Rohmaterial (Fotos, Videos, Logo-Originale) – gitignored, n
 
 ## Vorschau-Phase (GitHub Pages)
 - Bis zum Umzug auf netcup läuft die Seite als Vorschau unter https://nilstherock.github.io/website-luis/ (Repo öffentlich). Workflow `.github/workflows/pages.yml` baut bei jedem Push auf `main` und veröffentlicht den Ordner `_site/` (Kopie von `public/` plus Testvarianten).
-- Testvarianten (vorübergehend, bis Luis entschieden hat): `/0/` = aktueller Stand (Zeichnung im Startbereich, Video hell 80 % mit Textboxen). `/1/`–`/3/` = im Hochformat Startbereich als Textabschnitt über dem Video (`preview/hero-text.css`), im hellen Modus jeweils ohne Boxen: `/1/` Video 40 %, `/2/` Video abgedunkelt mit weißer Schrift, `/3/` Video 80 % mit weich auslaufenden Flächen (`preview/variant-N.css`). Querformat überall wie `/0/`. Erzeugt von `scripts/build-preview.sh` (`npm run preview`); nichts davon gehört nach `public/`.
-- Sichtbarkeit des Videos im Hochformat (`--color-video-veil` in `tokens.css`): dunkel 40 % festgelegt, hell noch offen (hängt an der Variante).
+- Testvarianten (vorübergehend, bis Luis entschieden hat): `/0/` = aktueller Stand (Zeichnung im Startbereich, Video im Hochformat hell 22 %, dunkel 40 %). `/1/` und `/2/` = im Hochformat Startbereich als Textabschnitt über dem Video (`preview/hero-text.css`), im hellen Modus: `/1/` Video 40 %, `/2/` Video abgedunkelt mit weißer Schrift (`preview/variant-N.css`). Querformat überall wie `/0/`. Erzeugt von `scripts/build-preview.sh` (`npm run preview`); nichts davon gehört nach `public/`.
+- Textboxen oder helle Flächen hinter dem Text über dem Video sind verworfen (wirken nicht clean).
 - In der Vorschau gilt: Telefon und E-Mail sind Platzhalter (`0123 4567890`, `mail@example.com`), Impressum und Datenschutz enthalten nur Platzhalter plus Hinweis „privates Hobby- und Testprojekt“, alle Seiten haben `noindex`. Keine echten Kontakt- oder Adressdaten einsetzen.
 - Checkliste Livegang netcup: echte Nummer/Mail einsetzen (alle `tel:`/`mailto:`-Stellen, Kommentar `PLATZHALTER`), Impressum/Datenschutz mit gelieferten Texten füllen, Hinweis entfernen, `noindex` entfernen.
 
