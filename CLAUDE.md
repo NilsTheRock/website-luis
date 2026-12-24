@@ -51,8 +51,8 @@ docs/              Rohmaterial (Fotos, Videos, Logo-Originale) – gitignored, n
 
 ## Vorschau-Phase (GitHub Pages)
 - Bis zum Umzug auf netcup läuft die Seite als Vorschau unter https://nilstherock.github.io/website-luis/ (Repo öffentlich). Workflow `.github/workflows/pages.yml` baut bei jedem Push auf `main` und veröffentlicht den Ordner `_site/` (Kopie von `public/` plus Testvarianten).
-- Testvarianten (vorübergehend, bis Luis entschieden hat): `/0/` = aktueller Stand, `/1/` = im Hochformat Startbereich als normaler Textabschnitt ohne Zeichnung, Video schon dahinter; Querformat wie `/0/`. Erzeugt von `scripts/build-preview.sh` (`npm run preview`) mit `preview/variant-1.css`; nichts davon gehört nach `public/`.
-- Sichtbarkeit des Videos im Hochformat (von Luis/Nils festgelegt): hell 80 %, dunkel 40 % (`--color-video-veil` in `tokens.css`).
+- Testvarianten (vorübergehend, bis Luis entschieden hat): `/0/` = aktueller Stand (Zeichnung im Startbereich, Video hell 80 % mit Textboxen). `/1/`–`/3/` = im Hochformat Startbereich als Textabschnitt über dem Video (`preview/hero-text.css`), im hellen Modus jeweils ohne Boxen: `/1/` Video 40 %, `/2/` Video abgedunkelt mit weißer Schrift, `/3/` Video 80 % mit weich auslaufenden Flächen (`preview/variant-N.css`). Querformat überall wie `/0/`. Erzeugt von `scripts/build-preview.sh` (`npm run preview`); nichts davon gehört nach `public/`.
+- Sichtbarkeit des Videos im Hochformat (`--color-video-veil` in `tokens.css`): dunkel 40 % festgelegt, hell noch offen (hängt an der Variante).
 - In der Vorschau gilt: Telefon und E-Mail sind Platzhalter (`0123 4567890`, `mail@example.com`), Impressum und Datenschutz enthalten nur Platzhalter plus Hinweis „privates Hobby- und Testprojekt“, alle Seiten haben `noindex`. Keine echten Kontakt- oder Adressdaten einsetzen.
 - Checkliste Livegang netcup: echte Nummer/Mail einsetzen (alle `tel:`/`mailto:`-Stellen, Kommentar `PLATZHALTER`), Impressum/Datenschutz mit gelieferten Texten füllen, Hinweis entfernen, `noindex` entfernen.
 
@@ -65,7 +65,7 @@ docs/              Rohmaterial (Fotos, Videos, Logo-Originale) – gitignored, n
 
 ## Git
 - Bis zum ersten Deployment wird direkt auf `main` gearbeitet, ohne Feature-Branches.
-- Commits und Pushes nur auf Anweisung des Nutzers.
+- Fertige, geprüfte Änderungen direkt committen und auf `main` pushen, ohne nachzufragen (aktualisiert die GitHub-Pages-Vorschau). Gilt nicht für das Deployment auf netcup.
 
 ## Arbeitsweise
 - Vor größeren Änderungen an Struktur oder Design kurz den Plan nennen und Rückmeldung abwarten.

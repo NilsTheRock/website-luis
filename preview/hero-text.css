@@ -1,0 +1,50 @@
+/*
+ * Gemeinsames Layout der Varianten /1/, /2/ und /3/: Im Hochformat ist der
+ * Startbereich ein normaler Textabschnitt ohne Zeichnung, das Fäll-Video liegt
+ * schon dahinter. Querformat bleibt wie in /0/.
+ */
+@media (orientation: portrait) {
+  .hero {
+    min-height: 0;
+    padding-block: var(--space-xxl);
+    border-bottom: 0;
+    background-color: transparent;
+    text-shadow: var(--text-shadow-on-video);
+  }
+
+  .hero-image {
+    display: none;
+  }
+
+  .hero-content {
+    position: relative;
+    isolation: isolate;
+    /* Nur so breit wie der Text, damit die Person im Video sichtbar bleibt */
+    width: fit-content;
+    margin-inline: max(0px, (100% - var(--container-max-width)) / 2) 0;
+    padding-block: 0;
+  }
+
+  /* Textfläche wie bei Leistungen und Kontakt */
+  .hero-content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -0.75rem calc(var(--container-padding) - 0.75rem);
+    border-radius: var(--border-radius);
+    background-color: var(--color-video-panel);
+  }
+
+  .hero h1 {
+    font-size: var(--font-size-xl);
+  }
+
+  /* Gedämpftes Grau ist über dem Video zu schwach */
+  .hero-subtitle {
+    color: var(--color-text);
+  }
+
+  .hero .button {
+    text-shadow: none;
+  }
+}
